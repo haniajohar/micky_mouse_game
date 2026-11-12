@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Toon Reel: The Lost Reel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Vintage Celluloid Theater Container -->
+  <div id="theater-container">
+
+    <!-- Top Film Sprocket Holes -->
+    <div class="film-perforations top">
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+    </div>
+
+    <!-- Active Viewport -->
+    <div id="viewport" class="era-1928">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Post-processing overlays -->
+      <div id="film-fx-overlay"></div>
+      <div id="scratches-overlay"></div>
+
+      <!-- Top HUD -->
+      <div id="hud">
+        <!-- Player 1 Status -->
+        <div class="hud-panel">
+          <div class="mickey-portrait">🐭</div>
+          <div class="health-hearts">
+            <span class="heart-icon"></span>
+            <span class="heart-icon"></span>
+            <span class="heart-icon"></span>
+          </div>
+        </div>
+
+        <!-- Center Era Wheel Selector -->
+        <div id="era-selector-hud">
+          <button class="era-btn active" data-era="1928">
+            <span class="era-key-hint">1</span>
+            <span>1928 B&W</span>
+          </button>
+          <button class="era-btn" data-era="1940">
+            <span class="era-key-hint">2</span>
+            <span>1940 MAGIC</span>
+          </button>
+          <button class="era-btn" data-era="modern">
+            <span class="era-key-hint">3</span>
+            <span>MODERN INK</span>
+          </button>
+        </div>
+
+        <!-- Right Status: Reels & Oswald Mode -->
+        <div id="stats-hud">
+          <div class="hud-panel">
+            <div class="film-reel-counter">
+              <span class="reel-icon">🎞️</span>
+              <span id="reel-count-val">0/12</span>
+            </div>
+          </div>
+          <div id="oswald-badge" class="oswald-coop-badge" title="Click or Press P to Toggle AI / 2-Player Co-Op">
+            🤖 P2: AI COMPANION
+          </div>
+        </div>
+      </div>
+
+      <!-- Boss Health Bar (Act III) -->
+      <div id="boss-hud">
+        <div id="boss-name-label" class="boss-title">THE PHANTOM INK BLOT</div>
+        <div class="boss-hp-bar-bg">
+          <div id="boss-hp-fill" class="boss-hp-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Audio Mute / Unmute Button -->
+      <button id="audio-toggle">🔊 SOUND ON</button>
+
+      <!-- Bottom-Left Gag / Weapon Inventory Slots -->
+      <div id="gag-hud">
+        <div id="gag-slot-1" class="gag-slot active">
+          <span class="gag-key">[J / Z]</span>
+          <span class="gag-icon">🥊</span>
+          <span class="gag-name">STRETCH</span>
+        </div>
+        <div id="gag-slot-2" class="gag-slot">
+          <span class="gag-key">[K / X]</span>
+          <span class="gag-icon">🔨</span>
+          <span class="gag-name">MALLET</span>
+        </div>
+      </div>
+
+      <!-- On-Screen Virtual Touch Buttons for Mobile/Mouse -->
+      <div id="touch-controls">
+        <button id="btn-touch-left" class="touch-btn">◀</button>
+        <button id="btn-touch-right" class="touch-btn">▶</button>
+        <button id="btn-touch-jump" class="touch-btn">JUMP</button>
+        <button id="btn-touch-act1" class="touch-btn">GAG 1</button>
+        <button id="btn-touch-act2" class="touch-btn">GAG 2</button>
+      </div>
+
+      <!-- Silent Cartoon Dialogue Intertitle Card -->
+      <div id="dialogue-card">
+        <div class="dialogue-ornament">✦ ✦ ✦</div>
+        <div id="dialogue-speaker-text" class="dialogue-speaker">NARRATOR</div>
+        <div id="dialogue-body-text" class="dialogue-text">
+          Golly! The mysterious Ink Blot has scrambled the classic reels!
+        </div>
+        <div class="dialogue-prompt">[PRESS SPACE, ENTER OR CLICK TO CONTINUE]</div>
+      </div>
+
+      <!-- TITLE SCREEN OVERLAY -->
+      <div id="screen-title" class="overlay-screen">
+        <div class="title-ornament-border">
+          <div class="title-presentation">A CELLULOID ADVENTURE IN CINECOLOR & MONOCHROME</div>
+          <h1 class="title-main">TOON REEL</h1>
+          <h2 class="title-subtitle">THE LOST REEL</h2>
+          <p class="title-desc">
+            A mischievous Ink Blot has scrambled the classic Disney film reels, trapping Minnie, Donald, and Goofy in the wrong frames of animation! Shift between the 1928 Rubber-Hose Era, 1940s Technicolor Sorcerer Era, and Modern Epic Ink Era in real time to restore order!
+          </p>
+
+          <div class="btn-row">
+            <button id="btn-start-game" class="vintage-btn">▶ START ADVENTURE</button>
+          </div>
+
+          <div class="controls-guide">
+            <strong>PLAYER 1 (MICKEY):</strong> [A / D] Move • [W / Space] Jump / Glide • [J / Z] Primary Gag • [K / X] Secondary Gag • [1, 2, 3] or [Q / E] Shift Era<br>
+            <strong>PLAYER 2 (OSWALD):</strong> [Arrow Keys] Move / Ear-Hover • [.] Zap • Press <strong>[P]</strong> to toggle between AI Companion & 2-Player Co-Op!
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE OVERLAY -->
+      <div id="screen-levelcomplete" class="overlay-screen hidden">
+        <div class="title-ornament-border">
+          <div class="dialogue-ornament">✦ ✦ ✦</div>
+          <h2 id="level-complete-title" class="title-subtitle">REEL RESTORED!</h2>
+          <p class="title-desc">You rescued another friend and discovered the next celluloid era reel!</p>
+          <div class="btn-row">
+            <button id="btn-next-level" class="vintage-btn">NEXT REEL ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME OVER OVERLAY -->
+      <div id="screen-gameover" class="overlay-screen hidden">
+        <div class="title-ornament-border">
+          <h2 class="title-subtitle" style="color: #ff4d6d;">THAT'S ALL, FOLKS!</h2>
+          <p class="title-desc">Mickey was pulled into the ink whirlpool! Rewind the film and try again!</p>
+          <div class="btn-row">
+            <button id="btn-retry" class="vintage-btn">↺ REWIND REEL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VICTORY OVERLAY -->
+      <div id="screen-victory" class="overlay-screen hidden">
+        <div class="title-ornament-border">
+          <div class="dialogue-ornament">★ ★ ★</div>
+          <h1 class="title-main">HOT DOG!</h1>
+          <h2 class="title-subtitle">THE LOST REEL IS SAVED!</h2>
+          <p class="title-desc">
+            With Mickey, Oswald, Minnie, Donald, and Goofy united across all three eras of animation, the Phantom Ink Blot was sealed back into its celluloid reel! Classic cartoon history is safe once more!
+          </p>
+          <div class="btn-row">
+            <button id="btn-replay-all" class="vintage-btn">PLAY AGAIN ↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAUSE OVERLAY -->
+      <div id="screen-pause" class="overlay-screen hidden">
+        <div class="title-ornament-border">
+          <h2 class="title-subtitle">INTERMISSION</h2>
+          <p class="title-desc">Film projector paused. Press [ESC] to resume.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Film Sprocket Holes -->
+    <div class="film-perforations bottom">
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+    </div>
+
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

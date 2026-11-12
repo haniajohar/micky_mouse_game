@@ -1,0 +1,3 @@
+@echo off
+echo Starting Toon Reel: The Lost Reel...
+start "" "%~dp0index.html"
